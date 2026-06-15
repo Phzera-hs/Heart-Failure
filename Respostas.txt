@@ -1,0 +1,29 @@
+Heart Failure
+
+A) Justificativa da escolha do metaestimador
+
+Foi escolhido o algoritmo KMeans por se tratar de um problema de aprendizado não supervisionado (clusterização). O objetivo da atividade não era prever uma variável alvo específica, mas identificar a qual grupo um paciente desconhecido pertence com base em similaridade com pacientes históricos.
+
+O KMeans foi selecionado porque permite identificar agrupamentos naturais nos dados sem necessidade de classes previamente definidas, utilizando medidas de distância entre pacientes e centróides dos grupos formados.
+
+Além disso, o algoritmo possui implementação simples, boa interpretabilidade e permite demonstrar visualmente proximidade entre perfis clínicos semelhantes. O número ideal de clusters foi definido utilizando Silhouette Score.
+
+B) Procedimentos de pré-processamento
+
+Inicialmente foi realizada a separação entre variáveis numéricas e variáveis binárias.
+
+As variáveis numéricas foram normalizadas utilizando MinMaxScaler para evitar que atributos com escalas maiores influenciassem excessivamente o cálculo de distância do KMeans.
+
+Foi realizada validação de valores ausentes e, caso encontrados, os valores numéricos seriam preenchidos utilizando a mediana.
+
+As variáveis binárias foram mantidas em sua representação original (0 e 1), preservando interpretação clínica e evitando distorção durante o agrupamento.
+
+Após o pré-processamento foi construída a base final utilizada no treinamento.
+
+C) Demonstração da inferência
+
+Foi desenvolvido um módulo de inferência responsável por receber os dados de um novo paciente e aplicar o mesmo fluxo de pré-processamento utilizado durante o treinamento.
+
+Após a normalização dos dados, o modelo identifica o cluster mais próximo e apresenta informações como grupo atribuído, distância até o centróide e perfil médio do grupo encontrado.
+
+O sistema não realiza previsão clínica direta, mas posiciona o paciente dentro de grupos historicamente semelhantes.
